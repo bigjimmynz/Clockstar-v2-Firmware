@@ -4,6 +4,7 @@
 #include "Screens/Lock/LockScreen.h"
 #include "Screens/Level.h"
 #include "Screens/Theremin/Theremin.h"
+#include "Screens/Stopwatch/Stopwatch.h"
 #include "Screens/Settings/SettingsScreen.h"
 #include "Util/stdafx.h"
 #include "LV_Interface/InputLVGL.h"
@@ -36,6 +37,9 @@ MainMenu::MainMenu() : phone(*((Phone*) Services.get(Service::Phone))), queue(4)
 			item = itemAlt;
 		}else{
 			item = new MenuItem(*this, info.iconPath, info.labelPath);
+			if(i == StopwatchIndex){
+				item->setTextLabel("Stopwatch");
+			}
 		}
 
 		lv_obj_add_event_cb(*item, [](lv_event_t* evt){
@@ -153,6 +157,7 @@ void MainMenu::onClick(){
 			[](){ },
 			[this](){ transition([](){ return std::make_unique<Level>(); }); },
 			[this](){ transition([](){ return std::make_unique<Theremin>(); }); },
+			[this](){ transition([](){ return std::make_unique<Stopwatch>(); }); },
 			[](){ },
 			[this](){ transition([](){ return std::make_unique<SettingsScreen>(); }); }
 	};
@@ -192,9 +197,9 @@ void MainMenu::handleInput(Input::Data& event){
 }
 
 void MainMenu::setConnAlts(){
-	auto connEl = (MenuItemAlt*) items[3];
+	auto connEl = (MenuItemAlt*) items[4];
 
 	const auto connAlt = phone.getPhoneType() == Phone::PhoneType::None
-						 ? ItemInfos[3].iconAltPath : ItemInfos[3].iconPath;
+						 ? ItemInfos[4].iconAltPath : ItemInfos[4].iconPath;
 	connEl->setAltParams(connAlt, ConnDesc[(int) phone.getPhoneType()]);
 }

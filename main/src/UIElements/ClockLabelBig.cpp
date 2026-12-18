@@ -9,6 +9,9 @@ ClockLabelBig::ClockLabelBig(lv_obj_t* parent) : ClockLabel(parent){
 
 	for(auto& icon : icons){
 		icon = lv_img_create(obj);
+		// Tron: tint the digit glyphs electric cyan (alpha of the glyph is preserved)
+		lv_obj_set_style_img_recolor(icon, lv_color_make(0, 230, 255), 0);
+		lv_obj_set_style_img_recolor_opa(icon, LV_OPA_COVER, 0);
 	}
 
 	updateTime(ts.getTime());

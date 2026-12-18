@@ -8,6 +8,9 @@ class MenuItem : public LVObject {
 public:
 	MenuItem(lv_obj_t* parent, const char* gifPath, const char* labelPath);
 
+	/** Replaces the label image with a text label (for items without a label bitmap). */
+	void setTextLabel(const char* text);
+
 protected:
 	LVGIF* gif = nullptr;
 	lv_obj_t* labelContainer;

@@ -1,5 +1,6 @@
 #include "MenuItem.h"
 #include "UIElements/StatusBar.h"
+#include "Theme/theme.h"
 
 MenuItem::MenuItem(lv_obj_t* parent, const char* gifPath, const char* labelPath) : LVObject(parent){
 	lv_obj_set_flex_flow(*this, LV_FLEX_FLOW_COLUMN);
@@ -52,4 +53,14 @@ void MenuItem::onFocus(){
 
 void MenuItem::onDefocus(){
 	gif->stop();
+}
+
+void MenuItem::setTextLabel(const char* text){
+	if(label != nullptr){
+		lv_obj_del(label);
+	}
+	label = lv_label_create(labelContainer);
+	lv_obj_set_style_text_font(label, &devin, 0);
+	lv_obj_set_style_text_color(label, lv_color_white(), 0);
+	lv_label_set_text(label, text);
 }
