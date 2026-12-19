@@ -112,6 +112,16 @@ void Phone::doMediaNext(){
 	mediaCurrent->mediaNext();
 }
 
+void Phone::doMediaVolUp(){
+	if(mediaCurrent == nullptr) return;
+	mediaCurrent->mediaVolUp();
+}
+
+void Phone::doMediaVolDown(){
+	if(mediaCurrent == nullptr) return;
+	mediaCurrent->mediaVolDown();
+}
+
 void Phone::doMediaPrev(){
 	if(mediaCurrent == nullptr) return;
 	mediaCurrent->mediaPrev();

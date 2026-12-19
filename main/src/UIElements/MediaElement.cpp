@@ -41,9 +41,9 @@ MediaElement::MediaElement(lv_obj_t* parent) : LVSelectable(parent), playing(*th
 	lv_group_set_edge_cb(inputGroup, [](lv_group_t* grp, bool side){
 		auto el = (MediaElement*) grp->user_data;
 		if(side){
-			el->next();
+			el->up();
 		}else{
-			el->prev();
+			el->down();
 		}
 	});
 
@@ -100,6 +100,7 @@ void MediaElement::onSelect(){
 }
 
 void MediaElement::onDeselect(){
+	if(modeLabel != nullptr) setVolMode(false);
 	lv_obj_set_style_bg_opa(btns, LV_OPA_0, 0);
 }
 
@@ -154,6 +155,38 @@ void MediaElement::next(){
 	lv_img_set_src(img, "S:/media/next-act.bin");
 
 	timer([img](){ lv_img_set_src(img, "S:/media/next.bin"); });
+}
+
+void MediaElement::up(){
+	if(volMode) volStep(true);
+	else next();
+}
+
+void MediaElement::down(){
+	if(volMode) volStep(false);
+	else prev();
+}
+
+bool MediaElement::altPressed(){
+	if(!volMode){
+		setVolMode(true);
+		return true;
+	}
+	setVolMode(false);
+	return false;
+}
+
+void MediaElement::setVolMode(bool vol){
+	volMode = vol;
+	lv_label_set_text(modeLabel, vol ? "VOLUME  up / down" : "TRACK  next / prev");
+	lv_obj_set_style_text_color(modeLabel, vol ? lv_color_make(255, 110, 0) : lv_color_make(0, 230, 255), 0);
+}
+
+void MediaElement::volStep(bool upDir){
+	if(millis() - volTime <= VolCooldown) return;
+	volTime = millis();
+	if(upDir) phone->doMediaVolUp();
+	else phone->doMediaVolDown();
 }
 
 void MediaElement::buildUI(){
@@ -213,5 +246,12 @@ void MediaElement::buildUI(){
 
 	lv_obj_add_flag(playing, LV_OBJ_FLAG_IGNORE_LAYOUT);
 	lv_obj_set_pos(playing, 0, 94);
+
+	modeLabel = lv_label_create(*this);
+	lv_obj_add_flag(modeLabel, LV_OBJ_FLAG_IGNORE_LAYOUT);
+	lv_obj_set_size(modeLabel, 128, 10);
+	lv_obj_set_pos(modeLabel, 0, 116);
+	lv_obj_set_style_text_align(modeLabel, LV_TEXT_ALIGN_CENTER, 0);
+	setVolMode(false);
 	playing.start();
 }

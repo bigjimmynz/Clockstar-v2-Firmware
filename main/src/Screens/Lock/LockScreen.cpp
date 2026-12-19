@@ -168,13 +168,13 @@ void LockScreen::processInput(const Input::Data& evt){
 	if(media->isActive()){
 		if(evt.action == Input::Data::Press){
 			if(evt.btn == Input::Alt){
-				media->deselect();
+				if(!media->altPressed()) media->deselect();
 			}else if(evt.btn == Input::Select){
 				media->playPause();
 			}else if(evt.btn == Input::Up){
-				media->next();
+				media->up();
 			}else if(evt.btn == Input::Down){
-				media->prev();
+				media->down();
 			}
 		}
 		return;

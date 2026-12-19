@@ -22,6 +22,13 @@ public:
 	void prev();
 	void next();
 
+	/** Up/Down buttons: next/prev track in track mode, volume in volume mode. */
+	void up();
+	void down();
+
+	/** Alt button: track mode -> volume mode (returns true, consumed); volume mode -> track mode (returns false, caller should deselect). */
+	bool altPressed();
+
 private:
 	void onSelect();
 	void onDeselect();
@@ -49,6 +56,13 @@ private:
 	lv_obj_t* btnNext = nullptr;
 
 	LVGIF playing;
+
+	bool volMode = false;
+	lv_obj_t* modeLabel = nullptr;
+	uint32_t volTime = 0;
+	static constexpr uint32_t VolCooldown = 120; // [ms]
+	void setVolMode(bool vol);
+	void volStep(bool upDir);
 
 	void buildUI();
 
