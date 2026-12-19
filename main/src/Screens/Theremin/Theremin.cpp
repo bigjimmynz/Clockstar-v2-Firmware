@@ -1,4 +1,5 @@
 #include "Theremin.h"
+#include "Theme/TronBackground.h"
 #include <algorithm>
 #include "Util/Services.h"
 #include "Util/stdafx.h"
@@ -154,8 +155,9 @@ void Theremin::buildUI(){
 	bg = lv_obj_create(*this);
 	lv_obj_set_pos(bg, 0, 0);
 	lv_obj_set_size(bg, 128, 128);
-	lv_obj_set_style_bg_img_src(bg, "S:/bg.bin", 0);
-	lv_obj_set_style_bg_img_tiled(bg, true, 0);
+	lv_obj_set_style_bg_color(bg, lv_color_black(), 0);
+	lv_obj_set_style_bg_opa(bg, LV_OPA_COVER, 0);
+	tronBackground(bg);
 
 
 	sliderHorizontal = lv_slider_create(bg);

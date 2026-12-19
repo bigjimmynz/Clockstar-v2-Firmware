@@ -1,4 +1,5 @@
 #include "ShutdownScreen.h"
+#include "Theme/TronBackground.h"
 #include "Theme/theme.h"
 #include "Util/stdafx.h"
 
@@ -9,7 +10,7 @@ ShutdownScreen::ShutdownScreen(){
 	lv_obj_set_pos(bg, 0, 0);
 	lv_obj_set_style_bg_color(bg, lv_color_black(), 0);
 	lv_obj_set_style_bg_opa(bg, LV_OPA_COVER, 0);
-	lv_obj_set_style_bg_img_src(bg, "S:/bg.bin", 0);
+	tronBackground(bg);
 
 
 	lv_obj_set_size(*this, 128, 128);

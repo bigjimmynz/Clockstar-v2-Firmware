@@ -1,4 +1,5 @@
 #include "Stopwatch.h"
+#include "Theme/TronBackground.h"
 #include <cstdio>
 #include <string>
 #include "Util/Services.h"
@@ -22,6 +23,7 @@ Stopwatch::Stopwatch() : queue(4){
 	lv_obj_set_style_border_width(bg, 0, 0);
 	lv_obj_set_style_pad_all(bg, 0, 0);
 	lv_obj_clear_flag(bg, LV_OBJ_FLAG_SCROLLABLE);
+	tronBackground(bg);
 
 	timeLabel = lv_label_create(bg);
 	lv_obj_set_style_text_font(timeLabel, &clockfont, 0);
